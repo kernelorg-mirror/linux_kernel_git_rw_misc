@@ -193,6 +193,21 @@ config MTD_SWAP
 	  The driver provides wear leveling by storing erase counter into the
 	  OOB.
 
+config MTD_MUSE
+	tristate "MTD in Userspace support (MUSE)"
+	depends on FUSE_FS
+	select FUSE_HELPER
+	select MTD_CMDLINE_PARTS
+	help
+	  MUSE allows an MTD to be implemented by a userspace program, like
+	  FUSE does for filesystems and CUSE for character devices. The
+	  program opens /dev/muse, describes the MTD and then serves read,
+	  write and erase requests. This is useful for flash simulators such
+	  as mtdsim.
+
+	  If you want to develop or use a userspace MTD based on MUSE,
+	  answer Y or M.
+
 config MTD_PARTITIONED_MASTER
 	bool "Retain master device when partitioned"
 	default n
