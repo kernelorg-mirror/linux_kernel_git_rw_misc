@@ -12,6 +12,7 @@
 #include <linux/wait.h>
 #include <linux/workqueue.h>
 #include <linux/fs.h>
+#include <net/fuse.h>
 
 /* Ordinary requests have even IDs, while interrupts IDs are odd */
 #define FUSE_INT_REQ_BIT (1ULL << 0)
@@ -410,8 +411,6 @@ u64 fuse_get_unique(struct fuse_iqueue *fiq);
 
 struct fuse_dev *fuse_dev_alloc_install(struct fuse_chan *fch);
 struct fuse_dev *fuse_dev_alloc(void);
-
-int fuse_dev_release(struct inode *inode, struct file *file);
 
 struct list_head *fuse_pqueue_alloc(void);
 
