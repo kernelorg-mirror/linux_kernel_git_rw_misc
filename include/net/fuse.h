@@ -58,7 +58,7 @@ struct fuse_args {
 	/* server requested io-uring zero-copy for this op */
 	bool zero_copy:1;
 	struct fuse_in_arg in_args[4];
-	struct fuse_arg out_args[2];
+	struct fuse_arg out_args[3];
 	void (*end)(struct fuse_args *args, int error);
 	/* Used for kvec iter backed by vmalloc address */
 	void *vmap_base;
