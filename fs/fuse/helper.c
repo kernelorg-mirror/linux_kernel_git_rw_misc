@@ -93,6 +93,16 @@ void *fuse_conn_priv(struct fuse_conn *fc)
 }
 EXPORT_SYMBOL_GPL(fuse_conn_priv);
 
+/*
+ * For CUSE, which opens files on the dummy mount of its connection. Not part
+ * of the interface for users outside of fs/fuse/.
+ */
+struct fuse_mount *fuse_conn_dev_mount(struct fuse_conn *fc)
+{
+	return &to_dev_conn(fc)->fm;
+}
+EXPORT_SYMBOL_GPL(fuse_conn_dev_mount);
+
 /**
  * fuse_conn_install_dev - attach a connection to its control device
  * @fc: connection created by fuse_conn_new_dev()
